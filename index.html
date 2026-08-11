@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HH GOA 2026 — Official Beach Party VIP Hacker Pass & Frame Builder</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Official HH Goa 2026 Beach Party VIP Hacker Pass and X Profile Picture Frame generator. Get your custom builder ID pass for #FrameInGoa!">
+  <meta property="og:title" content="HH GOA 2026 — Official Beach Party VIP Hacker Pass">
+  <meta property="og:description" content="Generate your official HH Goa 2026 party graphic in seconds. Format A (Profile Frame) & Format B (VIP Hacker Pass).">
+  <meta property="og:image" content="./assets/goa_beach_bg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HH GOA 2026 — VIP Hacker Pass & Frame Generator">
+  <meta name="twitter:description" content="Join 500 elite builders in Goa! Generate your custom HH Goa 2026 party graphic. #FrameInGoa">
+
+  <!-- Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Client-side HEIC Image conversion support -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar with Real-Time Ticking Clock -->
+    <nav class="top-nav">
+      <div id="live-studio-clock" class="studio-logo">
+        <i class="fa-solid fa-clock" style="color: var(--yellow-primary);"></i>
+        <span id="clock-text">9:33 PM</span> STUDIO
+      </div>
+
+      <div class="event-tag">
+        <span class="dot"></span>
+        <span>#FrameInGoa Official Generator</span>
+      </div>
+    </nav>
+
+    <!-- Official HH GOA Hero Banner -->
+    <header class="hero-banner">
+      <div class="hero-title-wrapper">
+        <h1 class="hero-title">
+          <span>HACKER</span>
+          <span class="pink-goa-sticker">गोवा</span>
+          <span>HOUSE</span>
+        </h1>
+      </div>
+
+      <p class="hero-subtitle">
+        <span>GOA, INDIA</span>
+        <span class="dot">•</span>
+        <span>28 – 31 OCT 2026</span>
+        <span class="dot">•</span>
+        <span>#FRAMEINGOA</span>
+      </p>
+
+      <div class="party-badge-banner">
+        <span>🎉 OFFICIAL HH GOA HACKATHON BUILDER PASS</span>
+      </div>
+    </header>
+
+    <!-- Format Switcher -->
+    <div class="format-switcher-container">
+      <div class="format-switcher">
+        <button id="btn-format-a" class="format-btn" onclick="switchFormat('A')">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Format A: X Profile Frame</span>
+          <span class="badge-pill">PFP</span>
+        </button>
+        <button id="btn-format-b" class="format-btn active" onclick="switchFormat('B')">
+          <i class="fa-solid fa-id-card"></i>
+          <span>Format B: Builder ID Card</span>
+          <span class="badge-pill">VIP PASS</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <main class="app-grid">
+      
+      <!-- Left Column: Controls & Inputs -->
+      <section class="controls-column">
+        
+        <!-- Panel 1: Upload Photo -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="fa-solid fa-camera" style="color: var(--yellow-primary);"></i> 1. Upload Builder Photo</span>
+            <span style="font-size: 0.75rem; color: var(--yellow-muted);">FULL PHOTO VIEW</span>
+          </div>
+
+          <div class="upload-zone" id="drop-zone" onclick="document.getElementById('photo-input').click()">
+            <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <div class="upload-text">Click or Drag & Drop Photo</div>
+            <div class="upload-subtext">JPG, PNG, WEBP & HEIC (iPhone) Supported</div>
+            <input type="file" id="photo-input" accept="image/*,.heic,.heif">
+          </div>
+
+          <div class="quick-avatar-bar">
+            <span style="font-size: 0.78rem; color: var(--yellow-muted); font-family: var(--font-mono);">Quick Test:</span>
+            <button class="quick-btn" onclick="loadSampleAvatar()">
+              <i class="fa-solid fa-user-astronaut"></i> Sample Hacker
+            </button>
+            <button class="quick-btn" onclick="openWebcamModal()">
+              <i class="fa-solid fa-video"></i> Take Selfie
+            </button>
+          </div>
+
+          <!-- Adjustments: Zoom, Rotation, Filters -->
+          <div class="controls-section">
+            <div class="control-group">
+              <div class="control-label">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Photo Fit & Zoom</span>
+                <span class="control-value" id="zoom-val">1.0x</span>
+              </div>
+              <input type="range" id="zoom-slider" min="0.5" max="3.0" step="0.05" value="1.0" oninput="updatePhotoTransform()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span><i class="fa-solid fa-arrows-up-down-left-right"></i> Position Photo</span>
+                <span class="control-value" style="font-size: 0.7rem; color: var(--yellow-muted);">Or drag inside preview</span>
+              </div>
+              <div class="btn-row">
+                <button class="icon-btn" onclick="panPhoto(0, -15)"><i class="fa-solid fa-arrow-up"></i></button>
+                <button class="icon-btn" onclick="panPhoto(0, 15)"><i class="fa-solid fa-arrow-down"></i></button>
+                <button class="icon-btn" onclick="panPhoto(-15, 0)"><i class="fa-solid fa-arrow-left"></i></button>
+                <button class="icon-btn" onclick="panPhoto(15, 0)"><i class="fa-solid fa-arrow-right"></i></button>
+                <button class="icon-btn" onclick="rotatePhoto(90)" title="Rotate 90°"><i class="fa-solid fa-rotate-right"></i></button>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-bottom: 0;">
+              <div class="control-label">
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Party Vibe Filters</span>
+              </div>
+              <div class="filter-options">
+                <button class="filter-btn active" onclick="setFilter('none', this)">Normal</button>
+                <button class="filter-btn" onclick="setFilter('goa-sunset', this)">Sunset Glow</button>
+                <button class="filter-btn" onclick="setFilter('cyber-neon', this)">Party Neon</button>
+                <button class="filter-btn" onclick="setFilter('tech-bw', this)">Tech B&W</button>
+                <button class="filter-btn" onclick="setFilter('vintage-film', this)">Vintage Film</button>
+                <button class="filter-btn" onclick="setFilter('vibrant-glow', this)">Ultra Rave</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Customize Details -->
+        <div class="panel-card" style="margin-top: 24px;">
+          <div class="panel-title">
+            <span><i class="fa-solid fa-sliders" style="color: var(--yellow-primary);"></i> 2. VIP Pass Customization</span>
+          </div>
+
+          <!-- Format B Specific Fields -->
+          <div id="format-b-fields">
+            <div class="form-group">
+              <label class="form-label" for="builder-name"><i class="fa-solid fa-user"></i> Builder Name</label>
+              <input type="text" id="builder-name" class="form-input" value="Alex Rivera" placeholder="Your Name" oninput="renderCanvas()">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="builder-handle"><i class="fa-brands fa-x-twitter"></i> X / Social Handle</label>
+              <input type="text" id="builder-handle" class="form-input" value="@alex_sol_dev" placeholder="@yourhandle" oninput="renderCanvas()">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="builder-stack"><i class="fa-solid fa-layer-group"></i> Primary Stack</label>
+              <input type="text" id="builder-stack" class="form-input" value="Solana • Rust • AI" placeholder="e.g. Solana, Fullstack, AI" oninput="renderCanvas()">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="builder-title"><i class="fa-solid fa-crown"></i> Generated Builder Title</label>
+              <div class="title-input-row">
+                <input type="text" id="builder-title" class="form-input" value="Cashew-Powered Beach Rave Architect" placeholder="Your Title" oninput="renderCanvas()">
+                <button class="random-title-btn" onclick="generateRandomTitle()">
+                  <i class="fa-solid fa-dice"></i> Roll Party Title
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="badge-tier"><i class="fa-solid fa-certificate"></i> VIP Badge Tier</label>
+              <select id="badge-tier" class="form-select" onchange="renderCanvas()">
+                <option value="ALL-ACCESS VIP" selected>⚡ ALL-ACCESS VIP</option>
+                <option value="BEACH RAVE LEGEND">🪩 BEACH RAVE LEGEND</option>
+                <option value="SUSEGAD SQUAD">🍸 SUSEGAD SQUAD</option>
+                <option value="NIGHT RAVE DEGEN">🔥 NIGHT RAVE DEGEN</option>
+                <option value="MAIN STAGE SPEAKER">🎙️ MAIN STAGE SPEAKER</option>
+                <option value="CORE BUILDER">🌴 CORE BUILDER</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-palette"></i> Party Theme Style</label>
+              <div class="theme-selector-grid">
+                <div class="theme-chip theme-party-rave active" onclick="setThemePreset('party-rave', this)">Sunset Rave</div>
+                <div class="theme-chip theme-anjuna-neon" onclick="setThemePreset('anjuna-neon', this)">Anjuna Neon</div>
+                <div class="theme-chip theme-emerald-vip" onclick="setThemePreset('emerald-vip', this)">Emerald VIP</div>
+                <div class="theme-chip theme-degen-rave" onclick="setThemePreset('degen-rave', this)">Degen Night</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Format A Specific Fields -->
+          <div id="format-a-fields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-shapes"></i> PFP Frame Style</label>
+              <div class="frame-selector-grid">
+                <div class="frame-chip active" onclick="setFrameStyle('emerald-goa', this)">🌴 Emerald Goa</div>
+                <div class="frame-chip" onclick="setFrameStyle('sunburst', this)">⚡ Party Sunburst</div>
+                <div class="frame-chip" onclick="setFrameStyle('cyber-octagon', this)">🛡️ Cyber Octagon</div>
+                <div class="frame-chip" onclick="setFrameStyle('pink-wave', this)">🌊 Neon Pink Wave</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="frame-text"><i class="fa-solid fa-quote-left"></i> Custom Frame Banner Text</label>
+              <input type="text" id="frame-text" class="form-input" value="HH GOA 2026 BUILDER" placeholder="Banner text on frame" oninput="renderCanvas()">
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Right Column: Interactive Canvas Viewport & Export Buttons -->
+      <section class="preview-column">
+        
+        <div class="lanyard-container">
+          <div class="lanyard-strap" id="lanyard-strap">
+            <div class="lanyard-clip"></div>
+          </div>
+
+          <div class="canvas-wrapper" id="canvas-wrapper">
+            <canvas id="main-canvas" width="1200" height="1600"></canvas>
+          </div>
+        </div>
+
+        <div class="canvas-hint">
+          <i class="fa-solid fa-hand-pointer"></i> Drag inside preview box to adjust photo position
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <button class="btn-primary" onclick="downloadImage()">
+            <i class="fa-solid fa-download"></i> Download High-Res Graphic
+          </button>
+
+          <button class="btn-share-x" onclick="openShareModal()">
+            <i class="fa-brands fa-x-twitter"></i> Share to X (#FrameInGoa)
+          </button>
+
+          <button class="btn-secondary" onclick="copyImageToClipboard()">
+            <i class="fa-regular fa-copy"></i> Copy Image to Clipboard
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2026 HH-Goa • Official Beach Party VIP Hacker Pass Generator</p>
+    </footer>
+
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeShareModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <h3 style="font-family: var(--font-mono); color: var(--yellow-primary); font-size: 1.3rem; margin-bottom: 12px;">
+        <i class="fa-brands fa-x-twitter"></i> Share to X (#FrameInGoa)
+      </h3>
+
+      <div class="share-steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div style="font-size: 0.9rem;">
+            <strong>Graphic Copied to Clipboard!</strong><br>
+            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Ready to paste or attach in your tweet.</span>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div style="font-size: 0.9rem;">
+            <strong>Caption Pre-filled with #FrameInGoa</strong><br>
+            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Gets featured on the official HH Goa Radar!</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn-share-x" onclick="launchTwitterIntent()">
+          <i class="fa-brands fa-x-twitter"></i> Post Tweet Now
+        </button>
+        <button class="btn-secondary" onclick="closeShareModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Webcam Selfie Modal -->
+  <div class="modal-overlay" id="webcam-modal">
+    <div class="modal-box" style="text-align: center;">
+      <button class="modal-close" onclick="closeWebcamModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="color: var(--yellow-primary); font-family: var(--font-mono); margin-bottom: 16px;">
+        <i class="fa-solid fa-camera"></i> Take Hacker Selfie
+      </h3>
+      <video id="webcam-video" autoplay playsinline style="width: 100%; max-width: 380px; border-radius: 12px; transform: scaleX(-1); background: #000; border: 2px solid var(--yellow-primary);"></video>
+      <div style="margin-top: 16px; display: flex; gap: 10px; justify-content: center;">
+        <button class="btn-primary" style="width: auto; padding: 10px 24px;" onclick="captureWebcamSelfie()">
+          <i class="fa-solid fa-aperture"></i> Snap Photo
+        </button>
+        <button class="btn-secondary" style="width: auto;" onclick="closeWebcamModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i> <span id="toast-text">Graphic downloaded!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
