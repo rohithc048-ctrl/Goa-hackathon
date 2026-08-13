@@ -18,19 +18,19 @@ let photoTransform = {
 let themePreset = 'party-rave';
 let frameStyle = 'emerald-goa';
 
-const GOA_BUILDER_TITLES = [
-  "Cashew-Powered Beach Rave Architect",
-  "Anjuna Sunset Protocol Legend",
-  "Susegad Feni-Fueled Sol-Dev",
-  "Vagator Nightclub ZK Wizard",
-  "Baga Palm Tree Prompt DJ",
-  "Palolem Rave Smart Contract Alchemist",
-  "Calangute Beach Barcode Crusher",
-  "Chapora Fort Cypherpunk Degen",
-  "Dudhsagar Wave Tokenomics Strategist",
-  "Morjim Coconut Agent Builder",
-  "Candolim Sunset VIP Hacker",
-  "Panjim Zero-Knowledge Party Lead"
+const BUILDER_ARCHETYPES = [
+  "⚡ Cypherpunk Degen",
+  "🤖 AI Systems Alchemist",
+  "🌙 Night Owl Code Crusher",
+  "🔮 Product & UX Wizard",
+  "🛡️ Zero-Knowledge Architect",
+  "🌐 Web3 Core Pioneer",
+  "🌴 Solana Speed Maximalist",
+  "🎨 Creative Technologist",
+  "🚀 Fullstack Protocol Hacker",
+  "🔥 Smart Contract Engine",
+  "💎 DeFi Tokenomics Strategist",
+  "🧠 LLM Prompt Engineer"
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -278,10 +278,13 @@ function setFrameStyle(style, chip) {
   renderCanvas();
 }
 
-function generateRandomTitle() {
-  const idx = Math.floor(Math.random() * GOA_BUILDER_TITLES.length);
-  document.getElementById('builder-title').value = GOA_BUILDER_TITLES[idx];
-  renderCanvas();
+function generateRandomArchetype() {
+  const idx = Math.floor(Math.random() * BUILDER_ARCHETYPES.length);
+  const elem = document.getElementById('builder-archetype');
+  if (elem) {
+    elem.value = BUILDER_ARCHETYPES[idx];
+    renderCanvas();
+  }
 }
 
 // ==========================================================================
@@ -466,18 +469,18 @@ function renderFormatB() {
   ctx.lineWidth = 6;
   roundRect(ctx, photoX, photoY, photoW, photoH, photoRadius, false, true);
 
-  // Floating Party Badges on Photo Corners
+  // Floating Badges on Photo Corners
   ctx.save();
   ctx.translate(photoX + 25, photoY + 25);
   ctx.fillStyle = '#ff007f';
-  roundRect(ctx, 0, 0, 160, 36, 18, true, false);
+  roundRect(ctx, 0, 0, 170, 36, 18, true, false);
   ctx.strokeStyle = '#ffffff';
   ctx.lineWidth = 2;
-  roundRect(ctx, 0, 0, 160, 36, 18, false, true);
+  roundRect(ctx, 0, 0, 170, 36, 18, false, true);
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 13px "Space Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('🪩 SUNSET RAVE', 80, 23);
+  ctx.fillText('🌴 HH GOA 2026', 85, 23);
   ctx.restore();
 
   ctx.save();
@@ -490,34 +493,33 @@ function renderFormatB() {
   ctx.fillStyle = '#021a0f';
   ctx.font = '800 13px "Space Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('🍸 FENI SQUAD', 75, 23);
+  ctx.fillText('⚡ VIP PASS', 75, 23);
   ctx.restore();
 
-  // 5. Details Section (Name, Handle, Title, Stack, Tier)
-  const name = (document.getElementById('builder-name').value || 'ALEX RIVERA').toUpperCase();
-  const handle = document.getElementById('builder-handle').value || '@alex_sol_dev';
-  const stack = document.getElementById('builder-stack').value || 'Solana • Rust • AI';
-  const title = document.getElementById('builder-title').value || 'Cashew-Powered Beach Rave Architect';
-  const tier = document.getElementById('badge-tier').value || 'ALL-ACCESS VIP';
+  // 5. Details Section (Name, Social Handle, Team Name, HH Goa Tag)
+  const name = (document.getElementById('builder-name')?.value || 'ALEX RIVERA').toUpperCase();
+  const handle = document.getElementById('builder-handle')?.value || '@alex_sol_dev';
+  const team = (document.getElementById('team-name')?.value || 'TEAM CYPHERPUNK').toUpperCase();
+  const tag = (document.getElementById('hh-goa-tag')?.value || '#HHGOA2026').toUpperCase();
 
   // Builder Name
   ctx.fillStyle = '#ffea00';
-  ctx.font = '900 68px "Bebas Neue", sans-serif';
+  ctx.font = '900 64px "Bebas Neue", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(name, w / 2, 1070);
 
   // Social Handle Tag
   ctx.fillStyle = 'rgba(255, 234, 0, 0.12)';
-  roundRect(ctx, w / 2 - 210, 1095, 420, 48, 24, true, false);
+  roundRect(ctx, w / 2 - 220, 1095, 440, 48, 24, true, false);
   ctx.strokeStyle = 'rgba(255, 234, 0, 0.35)';
   ctx.lineWidth = 2;
-  roundRect(ctx, w / 2 - 210, 1095, 420, 48, 24, false, true);
+  roundRect(ctx, w / 2 - 220, 1095, 440, 48, 24, false, true);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 24px "Space Mono", monospace';
   ctx.fillText('𝕏 ' + handle, w / 2, 1128);
 
-  // Party Title Box
+  // Team Name Box
   ctx.fillStyle = 'rgba(255, 0, 127, 0.18)';
   roundRect(ctx, 120, 1170, w - 240, 72, 16, true, false);
   ctx.strokeStyle = '#ff007f';
@@ -525,33 +527,28 @@ function renderFormatB() {
   roundRect(ctx, 120, 1170, w - 240, 72, 16, false, true);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('⚡ ' + title, w / 2, 1214);
+  ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('🚩 TEAM: ' + team, w / 2, 1214);
 
-  // Primary Stack Tag
-  ctx.fillStyle = '#fef08a';
-  ctx.font = '600 22px "Space Mono", monospace';
-  ctx.fillText('PRIMARY STACK: ' + stack, w / 2, 1280);
-
-  // Solid Access Tier Block
+  // HH Goa Tag Block
   ctx.fillStyle = headerBg;
-  roundRect(ctx, w / 2 - 220, 1315, 440, 60, 30, true, false);
+  roundRect(ctx, w / 2 - 250, 1275, 500, 64, 32, true, false);
   ctx.fillStyle = '#021a0f';
-  ctx.font = '900 28px "Space Mono", monospace';
-  ctx.fillText('★ ' + tier + ' ★', w / 2, 1355);
+  ctx.font = '900 30px "Space Mono", monospace';
+  ctx.fillText('🏷️ ' + tag, w / 2, 1318);
 
   // 6. Security Footer: Barcode & Microprint
-  const footerY = 1400;
+  const footerY = 1380;
 
   // Barcode
   ctx.fillStyle = '#ffea00';
-  drawSimulatedBarcode(ctx, w / 2 - 300, footerY + 25, 600, 75);
+  drawSimulatedBarcode(ctx, w / 2 - 300, footerY + 20, 600, 65);
 
   // Microprint Security Text
   ctx.fillStyle = '#fef08a';
   ctx.font = '500 15px "Space Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('PASS ID: HHG-VIP-' + Math.floor(1000 + Math.random() * 8999) + '  •  VALID FOR OCT 28-31, 2026  •  2:47 PM STUDIO', w / 2, footerY + 130);
+  ctx.fillText('PASS ID: HHG-VIP-' + Math.floor(1000 + Math.random() * 8999) + '  •  VALID FOR OCT 28-31, 2026', w / 2, footerY + 115);
 }
 
 // --------------------------------------------------------------------------
@@ -816,8 +813,10 @@ async function copyImageToClipboard() {
 }
 
 function openShareModal() {
+  downloadImage();
   copyImageToClipboard();
   document.getElementById('share-modal').classList.add('active');
+  showToast('ID card downloaded! Attach image to your tweet.');
 }
 
 function closeShareModal() {
@@ -825,14 +824,15 @@ function closeShareModal() {
 }
 
 function launchTwitterIntent() {
-  const handle = document.getElementById('builder-handle').value || '';
-  const title = document.getElementById('builder-title').value || '';
+  const name = document.getElementById('builder-name')?.value || '';
+  const handle = document.getElementById('builder-handle')?.value || '';
+  const team = document.getElementById('team-name')?.value || '';
+  const tag = document.getElementById('hh-goa-tag')?.value || '#HHGOA2026';
 
-  let tweetText = `Just got my official @247pmstudio Goa Beach Party VIP Pass! 🌴⚡\n`;
-  if (currentFormat === 'B' && title) {
-    tweetText += `Title: ${title}\n`;
-  }
-  tweetText += `Ready to rave & build in Goa! 🚀 #FrameInGoa`;
+  let tweetText = `Just got my official Hacker House Goa Pass! 🌴⚡\n`;
+  if (name) tweetText += `👤 Builder: ${name}\n`;
+  if (team) tweetText += `🚩 Team: ${team}\n`;
+  tweetText += `Ready to build & rave in Goa! 🚀 ${tag} #FrameInGoa`;
 
   const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
   window.open(twitterUrl, '_blank');

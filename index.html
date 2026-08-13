@@ -107,7 +107,7 @@
             </button>
           </div>
 
-          <!-- Adjustments: Zoom, Rotation, Filters -->
+          <!-- Adjustments: Zoom, Rotation, Panning -->
           <div class="controls-section">
             <div class="control-group">
               <div class="control-label">
@@ -117,7 +117,7 @@
               <input type="range" id="zoom-slider" min="0.5" max="3.0" step="0.05" value="1.0" oninput="updatePhotoTransform()">
             </div>
 
-            <div class="control-group">
+            <div class="control-group" style="margin-bottom: 0;">
               <div class="control-label">
                 <span><i class="fa-solid fa-arrows-up-down-left-right"></i> Position Photo</span>
                 <span class="control-value" style="font-size: 0.7rem; color: var(--yellow-muted);">Or drag inside preview</span>
@@ -130,91 +130,40 @@
                 <button class="icon-btn" onclick="rotatePhoto(90)" title="Rotate 90°"><i class="fa-solid fa-rotate-right"></i></button>
               </div>
             </div>
-
-            <div class="control-group" style="margin-bottom: 0;">
-              <div class="control-label">
-                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Party Vibe Filters</span>
-              </div>
-              <div class="filter-options">
-                <button class="filter-btn active" onclick="setFilter('none', this)">Normal</button>
-                <button class="filter-btn" onclick="setFilter('goa-sunset', this)">Sunset Glow</button>
-                <button class="filter-btn" onclick="setFilter('cyber-neon', this)">Party Neon</button>
-                <button class="filter-btn" onclick="setFilter('tech-bw', this)">Tech B&W</button>
-                <button class="filter-btn" onclick="setFilter('vintage-film', this)">Vintage Film</button>
-                <button class="filter-btn" onclick="setFilter('vibrant-glow', this)">Ultra Rave</button>
-              </div>
-            </div>
           </div>
         </div>
 
         <!-- Panel 2: Customize Details -->
         <div class="panel-card" style="margin-top: 24px;">
           <div class="panel-title">
-            <span><i class="fa-solid fa-sliders" style="color: var(--yellow-primary);"></i> 2. VIP Pass Customization</span>
+            <span><i class="fa-solid fa-sliders" style="color: var(--yellow-primary);"></i> 2. Builder Pass Customization</span>
           </div>
 
           <!-- Format B Specific Fields -->
           <div id="format-b-fields">
             <div class="form-group">
               <label class="form-label" for="builder-name"><i class="fa-solid fa-user"></i> Builder Name</label>
-              <input type="text" id="builder-name" class="form-input" value="Alex Rivera" placeholder="Your Name" oninput="renderCanvas()">
+              <input type="text" id="builder-name" class="form-input" value="Alex Rivera" placeholder="Enter Your Name" oninput="renderCanvas()">
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="builder-handle"><i class="fa-brands fa-x-twitter"></i> X / Social Handle</label>
+              <label class="form-label" for="builder-handle"><i class="fa-brands fa-x-twitter"></i> Social Media Handle</label>
               <input type="text" id="builder-handle" class="form-input" value="@alex_sol_dev" placeholder="@yourhandle" oninput="renderCanvas()">
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="builder-stack"><i class="fa-solid fa-layer-group"></i> Primary Stack</label>
-              <input type="text" id="builder-stack" class="form-input" value="Solana • Rust • AI" placeholder="e.g. Solana, Fullstack, AI" oninput="renderCanvas()">
+              <label class="form-label" for="team-name"><i class="fa-solid fa-users"></i> Team Name</label>
+              <input type="text" id="team-name" class="form-input" value="Team Cypherpunk" placeholder="Enter Team Name" oninput="renderCanvas()">
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="builder-title"><i class="fa-solid fa-crown"></i> Generated Builder Title</label>
-              <div class="title-input-row">
-                <input type="text" id="builder-title" class="form-input" value="Cashew-Powered Beach Rave Architect" placeholder="Your Title" oninput="renderCanvas()">
-                <button class="random-title-btn" onclick="generateRandomTitle()">
-                  <i class="fa-solid fa-dice"></i> Roll Party Title
-                </button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="badge-tier"><i class="fa-solid fa-certificate"></i> VIP Badge Tier</label>
-              <select id="badge-tier" class="form-select" onchange="renderCanvas()">
-                <option value="ALL-ACCESS VIP" selected>⚡ ALL-ACCESS VIP</option>
-                <option value="BEACH RAVE LEGEND">🪩 BEACH RAVE LEGEND</option>
-                <option value="SUSEGAD SQUAD">🍸 SUSEGAD SQUAD</option>
-                <option value="NIGHT RAVE DEGEN">🔥 NIGHT RAVE DEGEN</option>
-                <option value="MAIN STAGE SPEAKER">🎙️ MAIN STAGE SPEAKER</option>
-                <option value="CORE BUILDER">🌴 CORE BUILDER</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label"><i class="fa-solid fa-palette"></i> Party Theme Style</label>
-              <div class="theme-selector-grid">
-                <div class="theme-chip theme-party-rave active" onclick="setThemePreset('party-rave', this)">Sunset Rave</div>
-                <div class="theme-chip theme-anjuna-neon" onclick="setThemePreset('anjuna-neon', this)">Anjuna Neon</div>
-                <div class="theme-chip theme-emerald-vip" onclick="setThemePreset('emerald-vip', this)">Emerald VIP</div>
-                <div class="theme-chip theme-degen-rave" onclick="setThemePreset('degen-rave', this)">Degen Night</div>
-              </div>
+              <label class="form-label" for="hh-goa-tag"><i class="fa-solid fa-hashtag"></i> HH Goa Tag</label>
+              <input type="text" id="hh-goa-tag" class="form-input" value="#HHGOA2026" placeholder="#HHGOA2026" oninput="renderCanvas()">
             </div>
           </div>
 
           <!-- Format A Specific Fields -->
           <div id="format-a-fields" style="display: none;">
-            <div class="form-group">
-              <label class="form-label"><i class="fa-solid fa-shapes"></i> PFP Frame Style</label>
-              <div class="frame-selector-grid">
-                <div class="frame-chip active" onclick="setFrameStyle('emerald-goa', this)">🌴 Emerald Goa</div>
-                <div class="frame-chip" onclick="setFrameStyle('sunburst', this)">⚡ Party Sunburst</div>
-                <div class="frame-chip" onclick="setFrameStyle('cyber-octagon', this)">🛡️ Cyber Octagon</div>
-                <div class="frame-chip" onclick="setFrameStyle('pink-wave', this)">🌊 Neon Pink Wave</div>
-              </div>
-            </div>
-
             <div class="form-group">
               <label class="form-label" for="frame-text"><i class="fa-solid fa-quote-left"></i> Custom Frame Banner Text</label>
               <input type="text" id="frame-text" class="form-input" value="HH GOA 2026 BUILDER" placeholder="Banner text on frame" oninput="renderCanvas()">
@@ -281,16 +230,16 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <div style="font-size: 0.9rem;">
-            <strong>Graphic Copied to Clipboard!</strong><br>
-            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Ready to paste or attach in your tweet.</span>
+            <strong>ID Card Downloaded!</strong><br>
+            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Your VIP pass PNG file has been downloaded to your machine.</span>
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-num">2</div>
           <div style="font-size: 0.9rem;">
-            <strong>Caption Pre-filled with #FrameInGoa</strong><br>
-            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Gets featured on the official HH Goa Radar!</span>
+            <strong>Attach Image & Tweet</strong><br>
+            <span style="font-size: 0.78rem; color: var(--yellow-muted);">Click below to open X, then attach your downloaded pass!</span>
           </div>
         </div>
       </div>
